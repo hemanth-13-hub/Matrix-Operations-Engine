@@ -10,6 +10,8 @@
 #include <vector>
 #include <stdexcept>
 #include <algorithm>
+#include <cstdlib>
+
 
 using json = nlohmann::json;
 
@@ -898,8 +900,17 @@ int main() {
         }
     });
 
-    std::cout << "Starting Matrix Operations Server on http://0.0.0.0:18080 ...\n";
-    app.bindaddr("0.0.0.0").port(18080).multithreaded().run();
+    int port = 18080;
+    if (const char* env_p = std::getenv("PORT")) {
+        try {
+            port = std::stoi(env_p);
+        } catch (...) {
+            port = 18080;
+        }
+    }
+
+    std::cout << "Starting Matrix Operations Server on http://0.0.0.0:" << port << " ...\n";
+    app.bindaddr("0.0.0.0").port(port).multithreaded().run();
 
     return 0;
 }

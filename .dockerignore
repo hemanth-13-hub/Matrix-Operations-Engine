@@ -1,0 +1,12 @@
+*.exe
+*.o
+*.obj
+*.dll
+*.zip
+*.db
+*.db-journal
+ngrok.exe
+ngrok.zip
+cloudflared.exe
+.git/
+.vscode/
