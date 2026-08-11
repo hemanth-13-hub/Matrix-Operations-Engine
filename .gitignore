@@ -1,0 +1,26 @@
+# Executables and compiled binaries
+*.exe
+*.o
+*.obj
+*.dll
+*.so
+*.dylib
+
+# SQLite Database & user data
+matrix_system.db
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Tunneling / External downloaded tools & archives
+ngrok.exe
+ngrok.zip
+cloudflared.exe
+*.zip
+
+# IDE and OS generated files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
